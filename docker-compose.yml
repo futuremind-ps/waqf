@@ -1,0 +1,14 @@
+services:
+  waqf:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: "change-me-to-a-long-random-secret"
+      DATABASE_PATH: /data/waqf.db
+      # SEED_DEMO: "0"   # uncomment to disable the fictional demo seed
+    volumes:
+      - waqf-data:/data
+    restart: unless-stopped
+volumes:
+  waqf-data:
